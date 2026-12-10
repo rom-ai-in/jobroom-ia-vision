@@ -226,5 +226,7 @@
  "sim.s4l": "Die Berechnungen im Detail, in sieben Registern.",
  "sum.bar": "Umfang: {n} Fälle · Szenario {s} · {g} Mio./Jahr · Kapitalwert {v} Mio.",
  "tw.hint": "→ Tabelle horizontal scrollen",
- "tw.aria": "Tabelle, horizontal scrollbar"
+ "tw.aria": "Tabelle, horizontal scrollbar",
+ "chip.yr": "/ Jahr",
+ "chip.npv": "Kapitalwert"
 }

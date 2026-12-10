@@ -226,5 +226,7 @@
  "sim.s4l": "The calculations in detail, in seven tabs.",
  "sum.bar": "Scope: {n} cases · {s} scenario · {g} m/year · NPV {v} m",
  "tw.hint": "→ Scroll the table horizontally",
- "tw.aria": "Table, horizontal scrolling"
+ "tw.aria": "Table, horizontal scrolling",
+ "chip.yr": "/ year",
+ "chip.npv": "NPV"
 }

@@ -226,5 +226,7 @@
  "sim.s4l": "Il dettaglio dei calcoli, in sette schede.",
  "sum.bar": "Perimetro: {n} casi · Scenario {s} · {g} mio/anno · VAN {v} mio",
  "tw.hint": "→ Scorrere la tabella orizzontalmente",
- "tw.aria": "Tabella, scorrimento orizzontale"
+ "tw.aria": "Tabella, scorrimento orizzontale",
+ "chip.yr": "/ anno",
+ "chip.npv": "VAN"
 }

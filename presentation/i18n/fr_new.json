@@ -226,5 +226,7 @@
  "sim.s4l": "Le détail des calculs, en sept onglets.",
  "sum.bar": "Périmètre : {n} cas · Scénario {s} · {g} mio/an · VAN {v} mio",
  "tw.hint": "→ Faites défiler le tableau horizontalement",
- "tw.aria": "Tableau, défilement horizontal"
+ "tw.aria": "Tableau, défilement horizontal",
+ "chip.yr": "/ an",
+ "chip.npv": "VAN"
 }
