@@ -568,3 +568,5 @@ body.sum-on .sumchip{opacity:1;visibility:visible;transform:none}
 .twx.nostk .tws.l{left:0}
 @media print{.sumchip,.tws{display:none!important}details.tang>*{display:block}}
 @media (max-width:719px){.sumchip{left:0;right:0;bottom:0;max-width:none;justify-content:center;border-width:1px 0 0;box-shadow:0 -1px 4px rgba(0,0,0,.05);padding:6px 12px;font-size:12.5px;gap:2px 12px}}
+
+.sheet .tag{white-space:normal}
