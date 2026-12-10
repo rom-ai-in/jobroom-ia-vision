@@ -514,3 +514,8 @@ footer b{color:#fff}
 
 #pchips,#dP{scrollbar-width:thin}
 .svc .wrap>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;margin-right:8px}
+
+.gloss{background:#fff;border-top:1px solid var(--line);padding:18px 0}
+.gloss summary{cursor:pointer;font-weight:600;font-size:15px;color:var(--ink)}
+.gloss dl{margin-top:10px;display:grid;gap:0 32px}@media(min-width:900px){.gloss dl{grid-template-columns:1fr 1fr}}
+.gloss dl>div{padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}.gloss dt{font-weight:600;display:inline}.gloss dt:after{content:" : "}.gloss dd{display:inline;color:var(--grey)}

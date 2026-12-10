@@ -185,7 +185,7 @@ function updPrio(){if(!$("scat"))return;if(SM.v2)RM=runReal(null);var port=portf
 /* ---------- dashboard ---------- */
 var DS={g:"",pr:"",rk:"",q:"",p:null,view:"list",sort:"gain",dir:-1};
 function renderDash(){var el=$("dash");if(!UCS.length){el.innerHTML='<div class="empty">'+u("empty").replace("{f}","data/use_cases.json")+'</div>';return}
- var prios=[];BASEU.forEach(function(x){if(prios.indexOf(x.priority)<0)prios.push(x.priority)});
+ var prios=["qw","ps","co","ad"].filter(function(q){return BASEU.some(function(x){return x.priority===q})});
  function opt(v,l,s){return'<option value="'+esc(v)+'"'+(s===v?" selected":"")+'>'+esc(l)+'</option>'}
  el.innerHTML='<div class="dk" id="dK"></div><div class="dmain"><div class="panel"><div class="filters">'+
  '<label>'+u("group")+'<select id="dG">'+opt("",u("all"),DS.g)+["orp","cai","can","emp","pil"].map(function(g){return opt(g,u("grp")[g],DS.g)}).join("")+'</select></label>'+

@@ -9,7 +9,7 @@ function st(s){s=String(s||"").toLowerCase();return s.indexOf("sourc")===0?S("si
 function isPct(p){return p.unit==="%"}
 function shell(){var root=el("sim");
  root.innerHTML='<div class="seg txt" id="scT">'+[0,1,2].map(function(i){return'<button data-s="'+i+'">'+S(["sim.low","sim.mid","sim.high"][i])+'</button>'}).join("")+'</div>'+
- '<div class="kfig" id="kf"></div><p class="kline" id="kl"></p>'+
+ '<div class="kfig" id="kf"></div><p class="kline" id="kl"></p><p class="kline">'+S("sim.how")+'</p>'+
  '<div class="acts"><button class="linkbtn" id="bCsv">'+S("sim.csv")+'</button><button class="linkbtn" id="bPr">'+S("sim.print")+'</button><button class="linkbtn" id="bRs">'+S("sim.reset")+'</button></div>'+
  '<nav class="ttabs" id="tt" role="tablist">'+["syn","scen","hyp","uc","cost","sens","proc"].map(function(t){return'<button role="tab" data-t="'+t+'">'+S("sim.tab."+t)+'</button>'}).join("")+'</nav>'+
  ["syn","scen","hyp","uc","cost","sens","proc"].map(function(t){return'<section class="tp" id="tp_'+t+'" data-t="'+t+'"><h2 class="ponly">'+S("sim.tab."+t)+'</h2><div id="tb_'+t+'"></div></section>'}).join("");
@@ -61,16 +61,16 @@ function cost(){var C=M.costs,lv=[1,2,3].map(function(i){return S("sim.cost.l"+i
  el("tb_cost").innerHTML='<p class="body">'+S("sim.cost.note")+'</p><div class="tw"><table class="t inp"><thead><tr><th>'+S("sim.cost.lvl")+'</th>'+lv.map(function(l){return'<th class="n">'+l+'</th>'}).join("")+'</tr></thead><tbody>'+r+'</tbody></table></div><p class="src">'+esc(st(C.status))+'</p><div id="costY"></div>';costY()}
 function costY(){var t=R.scen[SC];var e=el("costY");if(!e)return;e.innerHTML='<h3>'+S("sim.costs")+' · '+S(["sim.low","sim.mid","sim.high"][SC])+' (CHF '+S("sim.mio")+')</h3>'+tbl([S("sim.y"),"1","2","3","4","5"],[[S("sim.cost.plat")+" + "+S("sim.cost.gov")].concat(t.prog.map(m)),[S("sim.c.id")].concat(t.cost_uc.map(m)),[S("sim.costs")].concat(t.cost.map(m))])}
 function ucT(){var nm={};UI.ucs().forEach(function(x){nm[x.id]=x.name});
- var rows=M.use_cases.map(function(u){var r=R.rows[u.id+"|"+SC];return['<a href="cas-usage.html#'+u.id+'">'+u.id+'</a> '+esc(nm[u.id]||u.name),u.method,nf(u.volume,0),pct(r.A),nf(r.X,1)+" "+esc(u.x_unit||""),m(r.ss),nf(r.fte,1),r.tier,m(r.onetime),m(r.run),m(r.inf),m(r.npv)]});
+ var rows=M.use_cases.map(function(u){var r=R.rows[u.id+"|"+SC];return['<a href="cas-usage.html#'+u.id+'">'+u.id+'</a> '+esc(nm[u.id]||u.name),esc(S("m."+u.method)),nf(u.volume,0),pct(r.A),nf(r.X,1)+" "+esc(u.x_unit||""),m(r.ss),nf(r.fte,1),r.tier,m(r.onetime),m(r.run),m(r.inf),m(r.npv)]});
  var t=R.scen[SC],tot=[S("sim.syn.t"),"","","","",m(t.ss),nf(t.fte,0),"",m(t.onetime),m(t.run),m(t.inf),""];tot.cls="tot";rows.push(tot);
  el("tb_uc").innerHTML=tbl([S("sim.c.id"),S("sim.c.method"),S("sim.c.vol"),S("sim.c.adopt"),S("sim.c.x"),S("sim.c.ss")+" (mio)",S("sim.c.fte"),S("sim.c.tier"),S("sim.c.one")+" (mio)",S("sim.c.run")+" (mio)",S("sim.c.inf")+" (mio)",S("sim.c.npv")+" (mio)"],rows,"wide");costY()}
 function sens(){var T=R.tornado,base=R.scen[1].npv,lo=Math.min.apply(null,T.map(function(t){return Math.min(t.npv_low,t.npv_high)}).concat(base)),hi=Math.max.apply(null,T.map(function(t){return Math.max(t.npv_low,t.npv_high)}).concat(base));
  var W=600,lw=170,rh=30,H=T.length*rh+30,sx=function(v){return lw+(v-lo)/(hi-lo||1)*(W-lw-20)},s='<svg viewBox="0 0 '+W+' '+H+'" class="chart" role="img">';
  T.forEach(function(t,i){var y=10+i*rh,a=sx(Math.min(t.npv_low,t.npv_high)),b=sx(Math.max(t.npv_low,t.npv_high));
-  s+='<text x="'+(lw-8)+'" y="'+(y+15)+'" text-anchor="end" font-size="12" fill="#333">'+esc(t.key)+'</text><rect x="'+a+'" y="'+(y+4)+'" width="'+Math.max(1,b-a)+'" height="16" fill="#9aa1a8"/>'});
+  s+='<text x="'+(lw-8)+'" y="'+(y+15)+'" text-anchor="end" font-size="12" fill="#333">'+esc(S("tk."+t.key))+'</text><rect x="'+a+'" y="'+(y+4)+'" width="'+Math.max(1,b-a)+'" height="16" fill="#9aa1a8"/>'});
  s+='<line x1="'+sx(base)+'" x2="'+sx(base)+'" y1="4" y2="'+(H-20)+'" stroke="#DC0018" stroke-width="2"/><text x="'+sx(base)+'" y="'+(H-4)+'" text-anchor="middle" font-size="12" fill="#DC0018">'+m(base)+'</text></svg>';
- var P=M.parameters,rows=T.map(function(t){return[esc(t.key)+' <small>'+esc((P[t.key]||{}).label||"")+'</small>',nf(t.low,2)+" – "+nf(t.high,2),m(t.npv_low),m(t.npv_high),m(t.swing)]});
- el("tb_sens").innerHTML='<p class="body">'+S("sim.sens.l")+' '+S("sim.sens.base")+' : CHF '+m(base)+' '+S("sim.mio")+'.</p>'+s+tbl(["","↔","VAN −","VAN +","Δ"],rows)}
+ var P=M.parameters,rows=T.map(function(t){return[esc(S("tk."+t.key))+' <small>'+esc((P[t.key]||{}).label||"")+'</small>',nf(t.low,2)+" – "+nf(t.high,2),m(t.npv_low),m(t.npv_high),m(t.swing)]});
+ el("tb_sens").innerHTML='<p class="body">'+S("sim.sens.l")+' '+S("sim.sens.base")+' : CHF '+m(base)+' '+S("sim.mio")+'.</p>'+s+tbl(["","↔",S("sim.t.lo"),S("sim.t.hi"),S("sim.t.d")],rows)}
 function proc(){var pr={};UI.procs().forEach(function(p){pr[p.id]=p.name});var A=Object.keys(R.procs).map(function(k){return{id:k,v:R.procs[k],f:R.proc_fte[k]||0}}).filter(function(a){return a.v[1]>0}).sort(function(a,b){return b.v[1]-a.v[1]}),mx=A.length?A[0].v[1]:1;
  el("tb_proc").innerHTML='<p class="body">'+S("sim.proc.l")+'</p>'+tbl([S("sim.proc.p"),S("sim.low"),S("sim.mid"),S("sim.high"),S("sim.c.fte")],A.map(function(a){return['<a href="processus.html#'+a.id+'">'+a.id+'</a> '+esc(pr[a.id]||"")+'<span class="bar"><i style="width:'+(a.v[1]/mx*100).toFixed(1)+'%"></i></span>',m(a.v[0]),m(a.v[1]),m(a.v[2]),nf(a.f,1)]}))}
 function csv(){var L=[],q=function(v){v=v==null?"":String(v);return/[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
