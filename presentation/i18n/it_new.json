@@ -216,5 +216,15 @@
  "uc.tbl.l": "I 25 casi d'uso del modello. Deselezioni un caso per toglierlo dal calcolo: tutti i risultati si aggiornano.",
  "uc.c5": "Costi su 5 anni",
  "uc.n5": "Beneficio netto su 5 anni",
- "uc.q": "Gruppo di priorità"
+ "uc.q": "Gruppo di priorità",
+ "sim.s1": "1. Perimetro",
+ "sim.s1l": "I casi d'uso considerati nel calcolo.",
+ "sim.s2": "2. Scenario",
+ "sim.s2l": "Basso: guadagni prudenti e costi alti. Alto: guadagni elevati e costi bassi.",
+ "sim.s3": "3. Risultati",
+ "sim.s4": "4. Dettaglio",
+ "sim.s4l": "Il dettaglio dei calcoli, in sette schede.",
+ "sum.bar": "Perimetro: {n} casi · Scenario {s} · {g} mio/anno · VAN {v} mio",
+ "tw.hint": "→ Scorrere la tabella orizzontalmente",
+ "tw.aria": "Tabella, scorrimento orizzontale"
 }

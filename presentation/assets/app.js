@@ -242,6 +242,15 @@ function heroK(){var t=totals(UCS,{rate:80,am:100});$("kTot").textContent="CHF "
 function applyLang(){document.documentElement.lang=lang;document.querySelectorAll("[data-k]").forEach(function(el){var v=T(el.getAttribute("data-k"));if(v!=null)el.innerHTML=v});
  document.querySelectorAll("#langs button").forEach(function(b){b.classList.toggle("on",b.dataset.l===lang)});
  load();if(has("kTot"))heroK();if(has("pdet"))renderProc();if(has("ucgrid"))renderUC();if(has("method"))renderMethod();if(has("prioApp"))renderPrioApp();if(has("dash"))renderDash();(window.JRUI.hooks||[]).forEach(function(f){f(lang)})}
+
+/* wide tables: visible horizontal scroll affordance */
+function twUpd(w){var x=w.scrollWidth-w.clientWidth,o=w.parentNode;if(!o||!o.classList.contains("twx"))return;var ov=x>2,end=w.scrollLeft>=x-2;o.classList.toggle("ovf",ov);o.classList.toggle("more-r",ov&&!end);o.classList.toggle("more-l",ov&&w.scrollLeft>2);var h=o.querySelector(".twhint");if(h)h.hidden=!ov||end}
+function twEnh(){document.querySelectorAll(".tw,.tblwrap,.mxwrap").forEach(function(w){if(w.parentNode.classList.contains("twx"))return twUpd(w);var o=document.createElement("div");o.className="twx";w.parentNode.insertBefore(o,w);
+ var h=document.createElement("p");h.className="twhint";h.textContent=S("tw.hint");h.hidden=true;o.appendChild(h);o.appendChild(w);w.setAttribute("tabindex","0");w.setAttribute("role","region");w.setAttribute("aria-label",S("tw.aria"));
+ w.addEventListener("scroll",function(){twUpd(w)},{passive:true});twUpd(w)})}
+var twT=0;new MutationObserver(function(){clearTimeout(twT);twT=setTimeout(twEnh,60)}).observe(document.documentElement,{childList:true,subtree:true});
+window.addEventListener("resize",function(){document.querySelectorAll(".twx>.tw,.twx>.tblwrap,.twx>.mxwrap").forEach(twUpd)});
+document.addEventListener("click",function(){setTimeout(function(){document.querySelectorAll(".twx>.tw,.twx>.tblwrap,.twx>.mxwrap").forEach(twUpd)},80)});
 window.JRUI={ucs:function(){return UCS},procs:function(){return PROCS},hooks:window.JRUI_H||[],lang:function(){return lang},nf:nf,mio:mio,u:u,S:S,esc:esc,openSheet:openSheet,ucSheet:ucSheet,D:D,QC:function(){return QC}};window.__ui={goProc:goProc,ucSheet:ucSheet,closeSheet:closeSheet,P:function(){return P}};
 document.addEventListener("DOMContentLoaded",function(){
  document.querySelectorAll("[data-k]").forEach(function(el){FR[el.getAttribute("data-k")]=el.innerHTML});

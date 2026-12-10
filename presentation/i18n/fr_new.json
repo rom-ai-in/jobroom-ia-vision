@@ -216,5 +216,15 @@
  "uc.tbl.l": "Les 25 cas d'usage du modèle. Décochez un cas pour le retirer du calcul : tous les résultats se mettent à jour.",
  "uc.c5": "Coûts sur 5 ans",
  "uc.n5": "Gain net sur 5 ans",
- "uc.q": "Groupe de priorité"
+ "uc.q": "Groupe de priorité",
+ "sim.s1": "1. Périmètre",
+ "sim.s1l": "Les cas d'usage pris en compte dans le calcul.",
+ "sim.s2": "2. Scénario",
+ "sim.s2l": "Bas : gains prudents et coûts hauts. Haut : gains élevés et coûts bas.",
+ "sim.s3": "3. Résultats",
+ "sim.s4": "4. Détail",
+ "sim.s4l": "Le détail des calculs, en sept onglets.",
+ "sum.bar": "Périmètre : {n} cas · Scénario {s} · {g} mio/an · VAN {v} mio",
+ "tw.hint": "→ Faites défiler le tableau horizontalement",
+ "tw.aria": "Tableau, défilement horizontal"
 }

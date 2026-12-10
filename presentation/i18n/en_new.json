@@ -216,5 +216,15 @@
  "uc.tbl.l": "The 25 use cases in the model. Untick a case to remove it from the calculation: all results update.",
  "uc.c5": "Costs over 5 years",
  "uc.n5": "Net gain over 5 years",
- "uc.q": "Priority group"
+ "uc.q": "Priority group",
+ "sim.s1": "1. Scope",
+ "sim.s1l": "The use cases included in the calculation.",
+ "sim.s2": "2. Scenario",
+ "sim.s2l": "Low: cautious gains and high costs. High: high gains and low costs.",
+ "sim.s3": "3. Results",
+ "sim.s4": "4. Details",
+ "sim.s4l": "The calculations in detail, in seven tabs.",
+ "sum.bar": "Scope: {n} cases · {s} scenario · {g} m/year · NPV {v} m",
+ "tw.hint": "→ Scroll the table horizontally",
+ "tw.aria": "Table, horizontal scrolling"
 }

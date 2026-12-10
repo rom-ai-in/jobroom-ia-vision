@@ -216,5 +216,15 @@
  "uc.tbl.l": "Die 25 Anwendungsfälle des Modells. Wählen Sie einen Fall ab, um ihn aus der Berechnung zu entfernen: Alle Ergebnisse werden aktualisiert.",
  "uc.c5": "Kosten über 5 Jahre",
  "uc.n5": "Nettonutzen über 5 Jahre",
- "uc.q": "Prioritätsgruppe"
+ "uc.q": "Prioritätsgruppe",
+ "sim.s1": "1. Umfang",
+ "sim.s1l": "Die Anwendungsfälle, die in die Berechnung einfliessen.",
+ "sim.s2": "2. Szenario",
+ "sim.s2l": "Tief: vorsichtige Gewinne und hohe Kosten. Hoch: hohe Gewinne und tiefe Kosten.",
+ "sim.s3": "3. Ergebnisse",
+ "sim.s4": "4. Details",
+ "sim.s4l": "Die Berechnungen im Detail, in sieben Registern.",
+ "sum.bar": "Umfang: {n} Fälle · Szenario {s} · {g} Mio./Jahr · Kapitalwert {v} Mio.",
+ "tw.hint": "→ Tabelle horizontal scrollen",
+ "tw.aria": "Tabelle, horizontal scrollbar"
 }
