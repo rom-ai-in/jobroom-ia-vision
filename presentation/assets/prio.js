@@ -1,0 +1,3 @@
+(function(){var UI=window.JRUI;UI.hooks.push(function(){var D=UI.D,S=UI.S,sm=D.scoring,L=sm.labels||{},el=document.getElementById("axes");if(!el)return;
+ function grp(t,arr){return'<h3 class="axg">'+t+'</h3>'+arr.map(function(a){return'<details class="ax"><summary><span>'+UI.esc(L["ax_"+a.id]||a.id)+'</span><span class="w">'+S("prio.w")+' '+Math.round(a.weight*100)+' %</span></summary><p>'+UI.esc(a.what||"")+'</p><ol class="rub">'+(a.rubric||[]).map(function(r,i){return'<li><b>'+(i+1)+'</b> '+UI.esc(r)+'</li>'}).join("")+'</ol></details>'}).join("")}
+ el.innerHTML='<h2>'+S("prio.axes")+'</h2><div class="axcols"><div>'+grp(UI.u("ax.impact"),sm.axes.impact)+'</div><div>'+grp(UI.u("ax.feas"),sm.axes.feasibility)+'</div></div>'})})();
